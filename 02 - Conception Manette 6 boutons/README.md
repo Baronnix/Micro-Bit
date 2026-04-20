@@ -3,6 +3,10 @@
 Ce document explique comment fabriquer une manette simple à 6 boutons poussoirs, compatible avec le kit Wonder EF08239 et Micro-bit en general.
 Il détaille le matériel, les outils, les principes électroniques nécessaires, ainsi qu’un schéma explicatif des résistances de pull‑up et pull‑down.
 
+## 📺 Vidéo
+
+Lien Youtube: [https://www.youtube.com/@Baronnix/playlists](https://www.youtube.com/@Baronnix/playlists)
+
 ## 🧰 1. Matériel nécessaire
 
 Composants électroniques:
