@@ -379,6 +379,3 @@ Dans [MakeCode](https://makecode.microbit.org/):
 2. Ajouter l'extension **Wukong**
 3. Coller le code disponible dans
 [src/Voiture simple 2 moteurs 1 Servo et Telecommande/voiture.js](src/Voiture%20simple%202%20moteurs%201%20Servo%20et%20Telecommande/voiture.js).
-
-
-**Remarque à vérifier dans le code de la voiture :** le bloc A+B appelle `joystickbit.Vibration_Motor(100)`, alors que l'extension Joystick:bit n'est pas nécessaire au fonctionnement de la voiture et que cette carte est montée sur Wukong. Si MakeCode signale une erreur, retirer cette ligne du programme de la voiture (la vibration concerne la manette, pas le robot). Le code de la voiture n'a besoin que de l'extension Wukong pour les commandes matérielles.
