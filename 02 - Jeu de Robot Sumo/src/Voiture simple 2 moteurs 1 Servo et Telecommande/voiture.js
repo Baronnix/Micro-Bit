@@ -19,7 +19,6 @@ input.onButtonPressed(Button.A, function () {
 input.onButtonPressed(Button.AB, function () {
     if (numeroAffiche) {
         radioNumber = radioNumber == 1 ? 2 : 1
-joystickbit.Vibration_Motor(100)
         radio.setGroup(radioNumber)
         afficherRadio()
     } else {
