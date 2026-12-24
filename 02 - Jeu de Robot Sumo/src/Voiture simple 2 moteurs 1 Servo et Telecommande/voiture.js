@@ -19,7 +19,7 @@ input.onButtonPressed(Button.A, function () {
 input.onButtonPressed(Button.AB, function () {
     if (numeroAffiche) {
         radioNumber = radioNumber == 1 ? 2 : 1
-        radio.setGroup(radioNumber)
+radio.setGroup(radioNumber)
         afficherRadio()
     } else {
         numeroAffiche = true
@@ -91,11 +91,11 @@ let angleServoPas = 2
 wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S0, angleServo)
 basic.forever(function () {
     if (commandReceived == 3) {
-        wuKong.setMotorSpeed(wuKong.MotorList.M1, 100)
-        wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
-    } else if (commandReceived == 4) {
         wuKong.setMotorSpeed(wuKong.MotorList.M1, -100)
         wuKong.setMotorSpeed(wuKong.MotorList.M2, -100)
+    } else if (commandReceived == 4) {
+        wuKong.setMotorSpeed(wuKong.MotorList.M1, 100)
+        wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
     } else if (commandReceived == 1) {
         wuKong.setMotorSpeed(wuKong.MotorList.M1, -100)
         wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
