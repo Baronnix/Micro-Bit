@@ -7,12 +7,10 @@ function afficherRadio () {
 }
 // Bouton A : icône suivante
 input.onButtonPressed(Button.A, function () {
-    if (numeroAffiche) {
-        numeroAffiche = false
-        afficherIcone()
+    if (isMoteurSymetrique) {
+        isMoteurSymetrique = false
     } else {
-        selection = (selection + 1) % icones.length
-        afficherIcone()
+        isMoteurSymetrique = true
     }
 })
 // Boutons A+B : changement de radio
@@ -32,12 +30,10 @@ numeroAffiche = false
 }
 // Bouton B : icône précédente
 input.onButtonPressed(Button.B, function () {
-    if (numeroAffiche) {
-        numeroAffiche = false
-        afficherIcone()
+    if (isAngleInverse) {
+        isAngleInverse = false
     } else {
-        selection = (selection - 1 + icones.length) % icones.length
-        afficherIcone()
+        isAngleInverse = true
     }
 })
 // Réception d'une icône par radio
@@ -47,6 +43,8 @@ radio.onReceivedValue(function (name, value) {
         afficherIcone()
     }
 })
+let isAngleInverse = false
+let isMoteurSymetrique = false
 let angleServo = 0
 let commandReceived = 0
 let numeroAffiche = false
@@ -87,21 +85,53 @@ IconNames.Snake
 ]
 commandReceived = 99
 let angleServoMax = 90
-let angleServoPas = 2
+let angleServoPas = 3
 wuKong.setServoAngle(wuKong.ServoTypeList._360, wuKong.ServoList.S0, angleServo)
 basic.forever(function () {
     if (commandReceived == 3) {
-        wuKong.setMotorSpeed(wuKong.MotorList.M1, -100)
-        wuKong.setMotorSpeed(wuKong.MotorList.M2, -100)
+        if (isMoteurSymetrique && !(isAngleInverse)) {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, -100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
+        } else if (isMoteurSymetrique && isAngleInverse) {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, 100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, -100)
+        } else if (!(isMoteurSymetrique) && !(isAngleInverse)) {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, 100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
+        } else if (!(isMoteurSymetrique) && isAngleInverse) {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, -100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, -100)
+        }
     } else if (commandReceived == 4) {
-        wuKong.setMotorSpeed(wuKong.MotorList.M1, 100)
-        wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
+        if (isMoteurSymetrique && !(isAngleInverse)) {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, 100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, -100)
+        } else if (isMoteurSymetrique && isAngleInverse) {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, -100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
+        } else if (!(isMoteurSymetrique) && !(isAngleInverse)) {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, -100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, -100)
+        } else if (!(isMoteurSymetrique) && isAngleInverse) {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, 100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
+        }
     } else if (commandReceived == 1) {
-        wuKong.setMotorSpeed(wuKong.MotorList.M1, -100)
-        wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
+        if (isMoteurSymetrique) {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, -100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, -100)
+        } else {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, -100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
+        }
     } else if (commandReceived == 2) {
-        wuKong.setMotorSpeed(wuKong.MotorList.M1, 100)
-        wuKong.setMotorSpeed(wuKong.MotorList.M2, -100)
+        if (isMoteurSymetrique) {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, 100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, 100)
+        } else {
+            wuKong.setMotorSpeed(wuKong.MotorList.M1, 100)
+            wuKong.setMotorSpeed(wuKong.MotorList.M2, -100)
+        }
     } else if (commandReceived == 7) {
         if (angleServo < angleServoMax) {
             angleServo = angleServo + angleServoPas

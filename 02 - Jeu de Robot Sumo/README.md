@@ -160,7 +160,7 @@ Le système comporte deux appareils indépendants qui communiquent par radio.
 - Le programme reçoit les commandes radio et les transforme en actions.
 - La voiture peut également commander un servomoteur branché sur la sortie S0.
 - La micro:bit affiche l'icône reçue depuis la manette.
-- Les boutons A et B de la micro:bit permettent de choisir une icône de la voiture seulement.
+- Le bouton A de la micro:bit de la voiture inverse le mode des moteurs ; le bouton B inverse le sens des rotations dans les virages.
 - Le bouton A+B permet d'afficher et de changer le groupe radio de la voiture.
 
 La communication utilise un **groupe radio**. Dans les deux programmes, le groupe initial est le groupe **1**. La manette et la voiture doivent toujours être réglées sur le même groupe pour communiquer.
@@ -189,13 +189,15 @@ Les contrôles sont effectués dans cet ordre. Si plusieurs entrées sont action
 
 Les commandes sont répétées en continu dans la boucle `basic.forever`. Lorsque le joystick revient au centre et qu'aucun bouton n'est pressé, la manette envoie `0`.
 
-### 6.2 Boutons A et B de la micro:bit
+### 6.2 Boutons A et B de la micro:bit de la manette
 
-Les boutons A et B permettent de parcourir une liste de 24 icônes :
+Sur la **manette**, les boutons A et B permettent de parcourir une liste de 24 icônes :
 - bouton A : icône suivante ;
 - bouton B : icône précédente.
 
 La sélection est envoyée à la voiture sous la forme d'un message radio nommé `icon`. La voiture affiche alors la même icône sur sa matrice LED.
+
+Ces boutons n'ont pas le même rôle sur la micro:bit de la voiture : A et B servent à régler les moteurs (voir la section 7.2).
 
 ### 6.3 Bouton A+B et groupe radio
 
@@ -221,22 +223,24 @@ La boucle principale examine ensuite cette variable et applique l'action corresp
 
 Les deux moteurs du kit Wukong sont commandés avec une vitesse comprise entre -100 et 100.
 
-| Nombre reçu | Moteur M1 | Moteur M2 | Action prévue |
-|---:|---:|---:|---|
-| 3 | 100 | 100 | Avancer |
-| 4 | -100 | -100 | Reculer |
-| 1 | -100 | 100 | Tourner dans un sens |
-| 2 | 100 | -100 | Tourner dans l'autre sens |
-| 0, 5 ou 6 | 0 | 0 | Arrêter les moteurs |
-| 7 ou 8 | Inchangé | Inchangé | Modifier le servomoteur |
+Les commandes dépendent du joystick : l'axe Y envoie `1` ou `2` (marche avant/arrière) et l'axe X envoie `3` ou `4` (rotation). Le bouton A de la **micro:bit de la voiture** bascule le mode des moteurs ; au démarrage, ce mode est désactivé.
 
-Le sens réel d'avancement et de rotation dépend du branchement et de l'orientation des moteurs. Il faut vérifier les directions sur le robot assemblé et, si nécessaire, inverser les signes ou adapter le tableau.
+| Commande | Mode A désactivé (au démarrage) | Mode A activé |
+|---:|---|---|
+| 1 | Rotation sur place | Moteurs M1 et M2 à -100 |
+| 2 | Rotation sur place, sens opposé | Moteurs M1 et M2 à 100 |
+| 3 | Moteurs M1 et M2 à 100 | Rotation sur place |
+| 4 | Moteurs M1 et M2 à -100 | Rotation sur place, sens opposé |
+
+Le bouton B de la voiture inverse le sens des moteurs pour les commandes 3 et 4. Une fois le mode A réglé pour obtenir une marche avant et arrière en ligne droite, B permet donc d'inverser le sens des rotations. Les boutons A et B fonctionnent par bascule : chaque appui change l'état.
+
+Le sens réel dépend du montage et du branchement. Faites les réglages lors des premiers essais : si les commandes avant/arrière font tourner le robot sur place, appuyez sur A sur la voiture et retestez. Si la commande arrière fait avancer le robot, éteignez-le puis permutez les branchements des moteurs M1 et M2 sur le Wukong. Une fois la marche avant/arrière correcte, testez les rotations ; si elles sont dans le mauvais sens, appuyez sur B sur la voiture.
 
 ### 7.3 Servomoteur
 
 Les commandes 7 et 8 modifient l'angle du servomoteur branché sur la sortie S0 :
-- commande 7 : augmente l'angle de 2 degrés ;
-- commande 8 : diminue l'angle de 2 degrés ;
+- commande 7 : augmente l'angle de 3 degrés ;
+- commande 8 : diminue l'angle de 3 degrés ;
 - angle minimum : 0 degré ;
 - angle maximum : 90 degrés.
 
@@ -254,6 +258,7 @@ La voiture reçoit également les messages radio nommés `icon`. Elle met à jou
 - Les commandes 7 et 8 ne modifient que le servomoteur. Elles ne mettent pas explicitement les moteurs à l'arrêt : ceux-ci peuvent donc conserver leur dernière vitesse pendant le réglage du servo.
 - Il n'y a pas de temporisation de sécurité en cas de perte radio. Il est recommandé d'ajouter un arrêt automatique si aucune commande n'est reçue pendant un court délai.
 - Le programme de la voiture permet de changer son groupe radio avec ses propres boutons A+B. Il faut faire correspondre ce groupe à celui de la manette.
+- Sur la voiture, A et B règlent les moteurs ; la sélection d'icône se fait avec les boutons A et B de la manette.
 
 ## 8. Programmer avec MakeCode à partir du JavaScript
 
@@ -335,14 +340,14 @@ Avant de lancer un combat, réaliser les vérifications suivantes :
 3. Vérifier que la micro:bit du robot est correctement connectée au Wukong.
 4. Vérifier que les deux appareils utilisent le même groupe radio.
 5. Allumer la manette et le robot.
-6. Tester le déplacement avant et arrière.
-7. Tester les deux rotations.
-8. Relâcher le joystick et vérifier que les moteurs s'arrêtent.
-9. Tester les boutons P12 à P15 et le servomoteur si celui-ci est installé.
-10. Tester la sélection d'icône et vérifier qu'elle apparaît aussi sur la voiture.
-11. Tester le comportement en cas de perte de liaison radio avant toute utilisation avec les enfants.
-
-Faire les premiers essais avec le robot posé sur un support stable, roues libres, afin de vérifier le sens de rotation sans qu'il parte brusquement.
+6. Placer le robot sur un support stable, roues libres, puis tester la marche avant et arrière avec l'axe Y de la manette.
+7. Si le robot tourne sur place au lieu d'avancer ou de reculer en ligne droite, appuyer une fois sur A sur la micro:bit de la voiture et refaire le test.
+8. Si la commande arrière fait avancer le robot, éteindre le robot, permuter les branchements des moteurs M1 et M2 sur le Wukong, puis rallumer et retester avant/arrière.
+9. Une fois la marche avant et arrière réglée, tester les rotations avec l'axe X. Si les rotations sont dans le mauvais sens, appuyer une fois sur B sur la voiture et refaire le test.
+10. Relâcher le joystick et vérifier que les moteurs s'arrêtent.
+11. Tester les boutons P12 à P15 et le servomoteur si celui-ci est installé.
+12. Tester la sélection d'icône sur la manette et vérifier qu'elle apparaît aussi sur la voiture.
+13. Tester le comportement en cas de perte de liaison radio avant toute utilisation avec les enfants.
 
 ## 11. Déroulement possible de l'atelier
 
